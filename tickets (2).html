@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a12">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<title>Выбор места — ALSYNOVFILM</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a12;--raise:#0e141f;--line:#243044;--text:#f3f3f0;--mute:#9b9ba4;--rec:#ff3d3d;--gold:#ffd98a;--free:#d9dee8;--gut:clamp(14px,3vw,48px);--ease:cubic-bezier(.2,.7,.2,1);
+--d:'Oswald','Arial Narrow',Impact,sans-serif;--b:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{background:radial-gradient(90% 40% at 50% 0,rgb(255 61 61/.14),transparent 70%) no-repeat,var(--bg);color:var(--text);font:400 16px/1.55 var(--b);-webkit-font-smoothing:antialiased;padding-bottom:calc(120px + env(safe-area-inset-bottom));min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rec);outline-offset:3px;border-radius:8px}
+svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.w{width:min(980px,100% - 2*max(var(--gut),env(safe-area-inset-left),env(safe-area-inset-right)));margin-inline:auto}
+h1{font:600 clamp(40px,9vw,72px)/1.04 var(--d);text-transform:uppercase;letter-spacing:.01em}
+
+.top{padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--line);background:rgb(6 10 18/.9)}
+.bar{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{display:block;height:30px;aspect-ratio:1.581;background:url("img/logo-220.webp") center/contain no-repeat}
+.brand b{font:700 22px/1 var(--d);letter-spacing:.09em}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #3a3a42;border-radius:999px;font-weight:500;font-size:15px;transition:background .3s,color .3s}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:1px solid #3a3a42;background:none;font:600 15px/1 var(--b);transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--text);color:#000;border-color:var(--text)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn svg{font-size:19px}
+
+.head{padding:clamp(28px,6vw,56px) 0 18px}
+.film{margin-top:12px;color:#c4c4cb;font-size:clamp(17px,2.2vw,20px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;list-style:none;padding:0}
+.meta li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--raise);font-size:14px}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--raise);list-style:none;font-size:14px}
+.legend li{display:flex;align-items:center;gap:9px}
+.legend .st{width:20px;height:20px;pointer-events:none}
+
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 10px}
+.tools p{color:var(--mute);font-size:14px}
+.zm{display:flex;gap:8px;flex:none}
+.zm button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #3a3a42;background:var(--raise);font-size:22px}
+.zm button:disabled{opacity:.35}
+
+.map{overflow:auto;display:flex;padding:18px 8px 22px;border:1px solid var(--line);border-radius:20px;background:#080d17;-webkit-overflow-scrolling:touch}
+.hall{--g:calc(var(--s)*.16);margin:0 auto;flex:none}
+.scr{height:clamp(22px,4vw,34px);margin:0 10px 6px;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(#ffffff40,#fff0);border-top:3px solid #dfe6f2;box-shadow:0 -16px 44px rgb(255 61 61/.28)}
+.scl{margin-bottom:24px;text-align:center;color:var(--mute);font-size:12px;letter-spacing:.3em;text-indent:.3em}
+.row{display:grid;grid-template-columns:24px repeat(16,var(--s)) 24px;gap:var(--g);align-items:center;margin-bottom:var(--g)}
+.row.aisle{margin-top:calc(var(--s)*.9)}
+.rl{text-align:center;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.vip .rl{color:var(--gold);font-weight:700}
+.st{width:var(--s);height:var(--s);padding:0;border:0;border-radius:calc(var(--s)*.24);background:var(--free);color:#0a0f18;font:600 calc(var(--s)*.42)/1 var(--b);transition:transform .2s var(--ease),background .2s}
+.hall:not(.num) .st{font-size:0}
+.st.v{background:var(--gold)}
+.st.x{background:#131a27;box-shadow:inset 0 0 0 1px var(--line);color:transparent;cursor:not-allowed}
+.st[aria-pressed=true]{background:var(--rec);color:#fff;box-shadow:0 0 0 2px #fff,0 0 16px rgb(255 61 61/.6)}
+.st:focus-visible{outline-offset:2px}
+@media(hover:hover){.st:not(:disabled):hover{transform:scale(1.14)}.back:hover{background:var(--text);color:#000}}
+.status{min-height:26px;margin-top:10px;color:var(--gold);font-size:14px}
+
+.sb{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:12px max(var(--gut),env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(var(--gut),env(safe-area-inset-left));border-top:1px solid var(--line);background:rgb(14 20 31/.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.sb[hidden]{display:none}
+.sbi{width:min(980px,100%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sbi small{display:block;color:var(--mute);font-size:13px}
+.sbi b{display:block;font-weight:600;overflow-wrap:anywhere}
+
+.lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:14px;padding:0;border:0;background:none;color:var(--mute)}
+.mine{margin:22px 0 8px;padding:20px 22px;border:1px solid var(--gold);border-radius:20px;background:rgb(255 217 138/.07)}
+.mine small{display:block;color:var(--mute);font-size:14px}
+.mine b{display:block;margin:4px 0;font:600 clamp(26px,6vw,38px)/1.15 var(--d);text-transform:uppercase;letter-spacing:.01em;color:var(--gold)}
+.steps{display:grid;gap:12px;margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:18px 18px 18px 64px;border:1px solid var(--line);border-radius:16px;background:var(--raise)}
+.steps>li::before{content:counter(s);position:absolute;left:18px;top:16px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--text);color:#000;font:700 16px/1 var(--d)}
+.steps b{font-weight:600}.steps p{color:#c4c4cb;margin-top:2px}
+.cp{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:8px 8px 8px 16px;border:1px dashed #4a566e;border-radius:14px;background:var(--bg)}
+.cp span{font:600 22px/1.25 var(--d);letter-spacing:.02em;overflow-wrap:anywhere}
+.cp.big{border:1px solid var(--rec);background:rgb(255 61 61/.08)}
+.cp.big span{font:600 clamp(20px,4.6vw,26px)/1.25 var(--b)}
+.cp button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3a3a42;background:var(--raise);font-weight:600;font-size:14px}
+.steps .btn{margin-top:12px}
+.warn{margin-top:10px;color:var(--gold);font-size:14px}
+.closed{margin:48px 0;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--raise)}
+.closed .btn{margin-top:18px}
+noscript p{margin:30px 0;color:var(--gold)}
+@media(max-width:520px){.brand b{font-size:17px;letter-spacing:.05em}.sbi .btn{padding:0 20px}.steps>li{padding-left:58px}.steps>li::before{left:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w bar">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><b>ALSYNOVFILM</b></a>
+  <a class="back" href="index.html#soon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>На сайт</a>
+</div></header>
+
+<main class="w">
+<noscript><p>Для выбора места включите JavaScript. Или позвоните нам: +7 937 474-77-36.</p></noscript>
+
+<section id="v-seat">
+  <div class="head">
+    <h1 tabindex="-1">Выберите место</h1>
+    <p class="film">Новые короткометражные работы Бахтияра Алчинова</p>
+    <ul class="meta"><li>12+</li><li>Зал Синий</li><li>18 декабря, 19:00 (ЕКБ, GMT+5)</li><li>Кинотеатр «Родина», Уфа</li></ul>
+    <ul class="legend" aria-label="Обозначения">
+      <li><span class="st"></span><span>Свободно · <span data-p="std"></span></span></li>
+      <li><span class="st v"></span><span>VIP, весь 5 ряд · <span data-p="vip"></span></span></li>
+      <li><span class="st" style="background:var(--rec);box-shadow:0 0 0 2px #fff"></span><span>Выбрано</span></li>
+      <li><span class="st x"></span><span>Занято</span></li>
+    </ul>
+  </div>
+  <div class="tools">
+    <p>Нажмите на место, чтобы выбрать. До 6 мест за раз.</p>
+    <div class="zm"><button type="button" id="zo" aria-label="Уменьшить схему">−</button><button type="button" id="zi" aria-label="Увеличить схему">+</button></div>
+  </div>
+  <div class="map" id="map" role="group" aria-label="Схема зала">
+    <div class="hall" id="hall"><div class="scr" aria-hidden="true"></div><p class="scl">ЭКРАН</p></div>
+  </div>
+  <p class="status" id="st" role="status" aria-live="polite"></p>
+</section>
+
+<section id="v-pay" hidden>
+  <div class="head">
+    <button class="lnk" type="button" id="chg"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Изменить место</button>
+    <h1 tabindex="-1">Оплата</h1>
+    <div class="mine"><small>Вы выбрали</small><b id="p-seat"></b><small id="p-sum"></small></div>
+  </div>
+  <ol class="steps">
+    <li><b>Откройте СберБанк Онлайн</b><p>Выберите перевод по номеру телефона.</p></li>
+    <li><b>Номер получателя — Сбербанк</b>
+      <div class="cp"><span>+7 937 474-77-36</span><button type="button" data-copy="+79374747736">Копировать</button></div></li>
+    <li><b>Сумма перевода</b>
+      <div class="cp"><span id="p-amt"></span><button type="button" id="c-amt">Копировать</button></div></li>
+    <li><b>В сообщении получателю напишите своё место</b><p>Впишите текст точно так, как ниже. По нему мы узнаем, какое место вы выбрали.</p>
+      <div class="cp big"><span id="p-msg"></span><button type="button" id="c-msg">Копировать</button></div>
+      <p class="warn">Без этого сообщения мы не поймём, за какое место перевод.</p></li>
+    <li><b>Пришлите скриншот перевода нам в ВК</b><p>Напишите лично Бахтияру — так он быстрее подтвердит ваше место.</p>
+      <a class="btn p" href="https://vk.ru/id839878844" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Написать в ВК</a></li>
+  </ol>
+</section>
+
+<section id="closed" class="closed" hidden>
+  <h1>Продажа окончена</h1>
+  <p class="film">Премьера уже состоялась. Спасибо, что были с нами!</p>
+  <a class="btn p" href="index.html">Вернуться на сайт</a>
+</section>
+</main>
+
+<div class="sb" id="sb"><div class="sbi">
+  <div><small id="sb-t">Место не выбрано</small><b id="sb-s">Выберите место на схеме</b></div>
+  <button class="btn p" type="button" id="go" disabled>К оплате</button>
+</div></div>
+
+<script>
+(()=>{const d=document,$=s=>d.querySelector(s);
+/* ===== НАСТРОЙКИ ===== */
+const PRICE={std:300,vip:600};           // цена обычного и VIP-билета, ₽
+const VIP=[5];                           // VIP-ряды
+const TAKEN_ROWS=[1];                    // ряды, где всё занято
+const TAKEN=[];                          // занятые места по одному: '3-7' = ряд 3, место 7
+const MAX=6;                             // сколько мест можно взять за раз
+const END=Date.parse('2026-12-18T14:00:00+03:00'); // после этого момента продажа закрыта
+/* ===================== */
+const ROWS=[];for(let r=1;r<=12;r++)ROWS.push({r,n:r<=6?16:r<=11?12:14,o:r<=6?0:r<=11?2:1});
+const isVip=r=>VIP.includes(r),price=r=>isVip(r)?PRICE.vip:PRICE.std,rub=n=>n+' ₽';
+const isTaken=(r,n)=>TAKEN_ROWS.includes(r)||TAKEN.includes(r+'-'+n);
+d.querySelectorAll('[data-p]').forEach(e=>e.textContent=rub(PRICE[e.dataset.p]));
+
+const hall=$('#hall'),map=$('#map'),st=$('#st'),go=$('#go'),sb=$('#sb');let sel=[];
+try{const v=JSON.parse(sessionStorage.getItem('alsyf-seats')||'[]');if(Array.isArray(v))sel=v.filter(k=>/^\d+-\d+$/.test(k)).filter(k=>{const[r,n]=k.split('-').map(Number),R=ROWS[r-1];return R&&n>=1&&n<=R.n&&!isTaken(r,n)}).slice(0,MAX)}catch(e){}
+
+ROWS.forEach(({r,n,o})=>{const row=d.createElement('div');row.className='row'+(r===7?' aisle':'')+(isVip(r)?' vip':'');
+ const lab=c=>{const l=d.createElement('span');l.className='rl';l.textContent=r;l.style.gridColumn=c;l.setAttribute('aria-hidden','true');return l};
+ row.append(lab(1));
+ for(let i=1;i<=n;i++){const b=d.createElement('button'),tk=isTaken(r,i);b.type='button';b.className='st'+(isVip(r)?' v':'')+(tk?' x':'');b.textContent=i;b.style.gridColumn=1+o+i;b.dataset.k=r+'-'+i;
+  b.setAttribute('aria-label','Ряд '+r+(isVip(r)?' (VIP)':'')+', место '+i+(tk?', занято':', '+rub(price(r))));
+  if(tk)b.disabled=true;else b.setAttribute('aria-pressed','false');row.append(b)}
+ row.append(lab(18));hall.append(row)});
+
+/* масштаб схемы */
+const Z=[1,1.3,1.7,2.2];let zi=0;
+const size=()=>{const w=map.clientWidth-16,base=Math.max(15,Math.min(40,(w-48)/18.7)),s=base*Z[zi];
+ hall.style.setProperty('--s',s.toFixed(1)+'px');hall.classList.toggle('num',s>=26);$('#zo').disabled=zi===0;$('#zi').disabled=zi===Z.length-1};
+$('#zi').onclick=()=>{zi=Math.min(Z.length-1,zi+1);size()};$('#zo').onclick=()=>{zi=Math.max(0,zi-1);size()};
+addEventListener('resize',size);size();
+
+/* текст места */
+const rows=()=>{const m=new Map();sel.forEach(k=>{const[r,n]=k.split('-').map(Number);if(!m.has(r))m.set(r,[]);m.get(r).push(n)});return[...m].sort((a,b)=>a[0]-b[0])};
+const text=()=>rows().map(([r,ns])=>{ns.sort((a,b)=>a-b);return'ряд '+r+(isVip(r)?' (VIP)':'')+', '+(ns.length>1?'места ':'место ')+ns.join(', ')}).join('; ');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const total=()=>sel.reduce((a,k)=>a+price(+k.split('-')[0]),0);
+const plural=n=>n%100>10&&n%100<20?'мест':n%10===1?'место':n%10>1&&n%10<5?'места':'мест';
+
+const render=()=>{d.querySelectorAll('.st[data-k]').forEach(b=>{if(!b.disabled)b.setAttribute('aria-pressed',sel.includes(b.dataset.k))});
+ const n=sel.length;go.disabled=!n;
+ $('#sb-t').textContent=n?'Выбрано: '+n+' '+plural(n)+' · '+rub(total()):'Место не выбрано';
+ $('#sb-s').textContent=n?cap(text()):'Выберите место на схеме';
+ try{sessionStorage.setItem('alsyf-seats',JSON.stringify(sel))}catch(e){}};
+
+hall.addEventListener('click',e=>{const b=e.target.closest('.st[data-k]');if(!b||b.disabled)return;const k=b.dataset.k,i=sel.indexOf(k);st.textContent='';
+ if(i>=0)sel.splice(i,1);else if(sel.length>=MAX){st.textContent='Можно выбрать не больше '+MAX+' мест за раз.';return}else sel.push(k);render()});
+
+/* переход к оплате */
+const fill=()=>{const t=text();$('#p-seat').textContent=cap(t);$('#p-sum').textContent='К оплате: '+rub(total());$('#p-amt').textContent=rub(total());$('#p-msg').textContent='Билет: '+t};
+const view=()=>{const pay=location.hash==='#pay'&&sel.length>0,ended=Date.now()>=END;
+ $('#closed').hidden=!ended;$('#v-seat').hidden=ended||pay;$('#v-pay').hidden=ended||!pay;sb.hidden=ended||pay;
+ if(pay)fill();scrollTo(0,0);const h=(pay?$('#v-pay'):$('#v-seat')).querySelector('h1');if(h&&!ended)h.focus({preventScroll:true})};
+go.onclick=()=>{if(sel.length)location.hash='pay'};
+$('#chg').onclick=()=>{if(location.hash==='#pay')history.back();else location.hash=''};
+addEventListener('hashchange',view);
+
+/* копирование */
+const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=d.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';d.body.append(a);a.select();try{d.execCommand('copy')}catch(_){}a.remove()}
+ const o=b.textContent;b.textContent='Скопировано';setTimeout(()=>{b.textContent=o},1800)};
+d.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,b));
+$('#c-amt').onclick=e=>copy(String(total()),e.currentTarget);
+$('#c-msg').onclick=e=>copy($('#p-msg').textContent,e.currentTarget);
+
+render();view();
+})();
+</script>
+</body>
+</html>
