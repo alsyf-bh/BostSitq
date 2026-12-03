@@ -67,7 +67,6 @@ h1{font:600 clamp(40px,9vw,72px)/1.04 var(--d);text-transform:uppercase;letter-s
 .st{width:var(--s);height:var(--s);padding:0;border:0;border-radius:calc(var(--s)*.24);background:var(--free);color:#0a0f18;font:600 calc(var(--s)*.42)/1 var(--b);transition:transform .2s var(--ease),background .2s}
 .hall:not(.num) .st{font-size:0}
 .st.v{background:var(--gold)}
-.st.m{background:#9fd4ff}
 .st.x{background:#131a27;box-shadow:inset 0 0 0 1px var(--line);color:transparent;cursor:not-allowed}
 .st[aria-pressed=true]{background:var(--rec);color:#fff;box-shadow:0 0 0 2px #fff,0 0 16px rgb(255 61 61/.6)}
 .st:focus-visible{outline-offset:2px}
@@ -121,7 +120,6 @@ noscript p{margin:30px 0;color:var(--gold)}
     <p class="deadline note">Важно: те, кто выиграл билеты в розыгрыше, могут занимать места только во 2 ряду.</p>
     <ul class="legend" aria-label="Обозначения">
       <li><span class="st"></span><span>Обычное место · <span data-p="std"></span></span></li>
-      <li><span class="st m"></span><span>Ряды 3 и 7 ·<span data-p="mid"></span></span></li>
       <li><span class="st v"></span><span>VIP, 5 и 6 ряды ·<span data-p="vip"></span></span></li>
       <li><span class="st" style="background:var(--rec);box-shadow:0 0 0 2px #fff"></span><span>Выбрано</span></li>
       <li><span class="st x"></span><span>Занято</span></li>
@@ -176,7 +174,7 @@ noscript p{margin:30px 0;color:var(--gold)}
 <script>
 (()=>{const d=document,$=s=>d.querySelector(s);
 /* ===== НАСТРОЙКИ ===== */
-const PRICE={std:400,vip:600};   // цены: обычный, «средний» и VIP-билет, ₽                       // ряды с ценой mid
+const PRICE={std:400,vip:600};   // цены: обычный и VIP-билет, ₽
 const VIP=[5,6];                         // VIP-ряды
 const TAKEN_ROWS=[1,4];                  // ряды, где всё занято
 const TAKEN=['3-10','5-6','5-7','5-8','5-9','5-10','5-11','5-12','5-13','6-8','6-9','6-7','6-11','6-12','6-13','6-14']; // занятые места по одному: '3-7' = ряд 3, место 7
@@ -184,7 +182,7 @@ const MAX=6;                             // сколько мест можно �
 const END=Date.parse('2026-12-18T14:00:00+03:00'); // после этого момента продажа закрыта
 /* ===================== */
 const ROWS=[];for(let r=1;r<=12;r++)ROWS.push({r,n:r<=6?16:r<=11?12:14,o:r<=6?0:r<=11?2:1});
-const isVip=r=>VIP.includes(r),price=r=>isVip(r)?PRICE.vip:MID.includes(r)?PRICE.mid:PRICE.std,rub=n=>n+' ₽';
+const isVip=r=>VIP.includes(r),price=r=>isVip(r)?PRICE.vip:PRICE.std,rub=n=>n+' ₽';
 const isTaken=(r,n)=>TAKEN_ROWS.includes(r)||TAKEN.includes(r+'-'+n);
 d.querySelectorAll('[data-p]').forEach(e=>e.textContent=rub(PRICE[e.dataset.p]));
 
@@ -194,7 +192,7 @@ try{const v=JSON.parse(sessionStorage.getItem('alsyf-seats')||'[]');if(Array.isA
 ROWS.forEach(({r,n,o})=>{const row=d.createElement('div');row.className='row'+(r===7?' aisle':'')+(isVip(r)?' vip':'');
  const lab=c=>{const l=d.createElement('span');l.className='rl';l.textContent=r;l.style.gridColumn=c;l.setAttribute('aria-hidden','true');return l};
  row.append(lab(1));
- for(let i=1;i<=n;i++){const b=d.createElement('button'),tk=isTaken(r,i);b.type='button';b.className='st'+(isVip(r)?' v':MID.includes(r)?' m':'')+(tk?' x':'');b.textContent=i;b.style.gridColumn=1+o+i;b.dataset.k=r+'-'+i;
+ for(let i=1;i<=n;i++){const b=d.createElement('button'),tk=isTaken(r,i);b.type='button';b.className='st'+(isVip(r)?' v':'')+(tk?' x':'');b.textContent=i;b.style.gridColumn=1+o+i;b.dataset.k=r+'-'+i;
   b.setAttribute('aria-label','Ряд '+r+(isVip(r)?' (VIP)':'')+', место '+i+(tk?', занято':', '+rub(price(r))));
   if(tk)b.disabled=true;else b.setAttribute('aria-pressed','false');row.append(b)}
  row.append(lab(18));hall.append(row)});
