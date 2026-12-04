@@ -1,6 +1,6 @@
 /* ALSYNOVFILM service worker.
    При изменении сайта увеличьте номер версии, чтобы у всех обновился кэш. */
-const VERSION = 'alsyf-v6';
+const VERSION = 'alsyf-v7';
 const PRECACHE = [
   './',
   'index.html',
