@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a12">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050506;--raise:#0e0e11;--line:#26262c;--text:#f3f3f0;--mute:#9b9ba4;--rec:#ff3d3d;--rec-rgb:255 61 61;--bg-rgb:5 5 6;--bd:#3a3a42;--ink:#000;--on-rec:#fff;--c1:#18181c;--c2:#09090b;--ci1:#101826;--ci2:#0a0f18;--fb:#2e2e35;--strip:#000;--perf:#ecece6;--lead:#c4c4cb;--gold-rgb:255 217 138;--gt:#fff;--shadow:#000;--shadow2:#000a;--nav:64px;--gut:clamp(16px,3vw,48px);--ease:cubic-bezier(.2,.7,.2,1);
+--d:'Oswald','Arial Narrow',Impact,sans-serif;--b:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+/* --- ТЕМЫ ОФОРМЛЕНИЯ (выбор запоминается в localStorage: alsyf-theme) --- */
+html[data-theme=light]{--bg:#f5f4f0;--raise:#ffffff;--line:#dedbd2;--text:#15151a;--mute:#5a5a64;--rec:#d92b2b;--rec-rgb:217 43 43;--bg-rgb:245 244 240;--bd:#c9c6bb;--ink:#f5f4f0;--on-rec:#fff;--c1:#ffffff;--c2:#efede7;--ci1:#ffffff;--ci2:#efede7;--fb:#dedbd2;--strip:#e5e2d9;--perf:#ffffff;--lead:#3a3a43;--gold:#a86f00;--gold-rgb:168 111 0;--gt:#15151a;--shadow:rgb(40 48 66/.30);--shadow2:rgb(40 48 66/.32)}
+html[data-theme=midnight]{--bg:#060d1f;--raise:#0c1630;--line:#1f2f57;--text:#e8efff;--mute:#8fa2c9;--rec:#4d8dff;--rec-rgb:77 141 255;--bg-rgb:6 13 31;--bd:#2c4278;--ink:#060d1f;--on-rec:#031030;--c1:#101c3c;--c2:#070e22;--ci1:#101c3c;--ci2:#070e22;--fb:#1c2b52;--strip:#02060f;--perf:#dbe6ff;--lead:#b8c6e6;--gold:#9fc2ff;--gold-rgb:159 194 255;--gt:#fff;--shadow:#000;--shadow2:#000a}
+html[data-theme=gold]{--bg:#0b0805;--raise:#15100a;--line:#3a2d17;--text:#f6ecd6;--mute:#a89877;--rec:#e8b44a;--rec-rgb:232 180 74;--bg-rgb:11 8 5;--bd:#54421f;--ink:#0b0805;--on-rec:#1a1204;--c1:#1c150b;--c2:#0a0704;--ci1:#1c150b;--ci2:#0a0704;--fb:#3a2d17;--strip:#000000;--perf:#f0e2bd;--lead:#d9c9a3;--gold:#ffd98a;--gold-rgb:255 217 138;--gt:#fff;--shadow:#000;--shadow2:#000a}
+html[data-theme=emerald]{--bg:#04100c;--raise:#091c15;--line:#17382c;--text:#e6f7ef;--mute:#86a99a;--rec:#2ee59d;--rec-rgb:46 229 157;--bg-rgb:4 16 12;--bd:#24503f;--ink:#04100c;--on-rec:#02150d;--c1:#0e2a20;--c2:#06130e;--ci1:#0e2a20;--ci2:#06130e;--fb:#17382c;--strip:#010805;--perf:#d3f3e5;--lead:#b4d4c5;--gold:#9af0c8;--gold-rgb:154 240 200;--gt:#fff;--shadow:#000;--shadow2:#000a}
+html[data-theme=cyber]{--bg:#0a0614;--raise:#140a26;--line:#3a1c63;--text:#f1e9ff;--mute:#a393c9;--rec:#ff2bd6;--rec-rgb:255 43 214;--bg-rgb:10 6 20;--bd:#5b2aa0;--ink:#0a0614;--on-rec:#0a0614;--c1:#1c0e38;--c2:#0b0618;--ci1:#1c0e38;--ci2:#0b0618;--fb:#3a1c63;--strip:#04010a;--perf:#d9c8ff;--lead:#cdbfee;--gold:#00f0ff;--gold-rgb:0 240 255;--gt:#fff;--shadow:#000;--shadow2:#000a}
+html[data-theme=vintage]{--bg:#1a140e;--raise:#241b13;--line:#4a3a2a;--text:#eadcc0;--mute:#a89478;--rec:#c96a3a;--rec-rgb:201 106 58;--bg-rgb:26 20 14;--bd:#5e4a35;--ink:#1a140e;--on-rec:#1f0f06;--c1:#2b2016;--c2:#17100a;--ci1:#2b2016;--ci2:#17100a;--fb:#4a3a2a;--strip:#0d0905;--perf:#e6d5b0;--lead:#cbb897;--gold:#d9b36c;--gold-rgb:217 179 108;--gt:#fff;--shadow:#000;--shadow2:#000a}
+html[data-theme=arctic]{--bg:#eef5fa;--raise:#ffffff;--line:#cddfec;--text:#0e2233;--mute:#4d6578;--rec:#0077b6;--rec-rgb:0 119 182;--bg-rgb:238 245 250;--bd:#b5cbdb;--ink:#eef5fa;--on-rec:#fff;--c1:#ffffff;--c2:#e2edf5;--ci1:#ffffff;--ci2:#e2edf5;--fb:#cddfec;--strip:#d6e5f0;--perf:#ffffff;--lead:#28435a;--gold:#0b6e99;--gold-rgb:11 110 153;--gt:#0e2233;--shadow:rgb(40 48 66/.30);--shadow2:rgb(40 48 66/.32)}
+html[data-theme=sunset]{--bg:#150a12;--raise:#22101a;--line:#4a2237;--text:#fff0e6;--mute:#c49a9a;--rec:#ff7a3d;--rec-rgb:255 122 61;--bg-rgb:21 10 18;--bd:#6b3150;--ink:#150a12;--on-rec:#1a0903;--c1:#2c1422;--c2:#170a12;--ci1:#2c1422;--ci2:#170a12;--fb:#4a2237;--strip:#0a0408;--perf:#ffe0cf;--lead:#e8c3b8;--gold:#ffc371;--gold-rgb:255 195 113;--gt:#fff;--shadow:#000;--shadow2:#000a}
+html[data-theme=graphite]{--bg:#121316;--raise:#1b1d21;--line:#2d3036;--text:#eceef1;--mute:#9499a3;--rec:#9fb0c8;--rec-rgb:159 176 200;--bg-rgb:18 19 22;--bd:#40444c;--ink:#121316;--on-rec:#101216;--c1:#202328;--c2:#14161a;--ci1:#202328;--ci2:#14161a;--fb:#2d3036;--strip:#0a0b0d;--perf:#d9dce1;--lead:#c3c7ce;--gold:#c8cdd6;--gold-rgb:200 205 214;--gt:#fff;--shadow:#000;--shadow2:#000a}
+html:is([data-theme=light],[data-theme=arctic]){color-scheme:light}
+html:not(.lv):is([data-theme=light],[data-theme=arctic]) :is(.nkc,.hp.fr,.pl,.cin){--bg:#050506;--raise:#0e0e11;--line:#26262c;--text:#f3f3f0;--mute:#b0b0b8;--bg-rgb:5 5 6;--bd:#3a3a42;--ink:#000;--lead:#c4c4cb;--hl:#ffffff16;--c1:#18181c;--c2:#09090b;--fb:#2e2e35;--gt:#fff;--shadow:#000;--shadow2:#000a;--gold:#ffd98a;--gold-rgb:255 217 138}
+html:not(.lv):is([data-theme=light],[data-theme=arctic]) .fr:not(.hp):not(.nkc) .gn.d{color:#3446c8;border-color:rgb(60 80 200/.45);background:rgb(60 80 200/.08)}
+html:not(.lv):is([data-theme=light],[data-theme=arctic]) .mark{filter:invert(1) hue-rotate(180deg)}
+html[data-theme=cyber]:not(.lv) .btn.p{box-shadow:0 0 26px rgb(var(--rec-rgb)/.45)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 12px);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--rec);outline-offset:3px;border-radius:8px}
+.w{width:min(var(--max,1160px),100% - 2*max(var(--gut),env(safe-area-inset-left),env(safe-area-inset-right)));margin-inline:auto}
+h1,h2,h3,.brand b{font-family:var(--d);font-weight:600;text-transform:uppercase;line-height:1.04;letter-spacing:.01em}
+svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top);background:rgb(var(--bg-rgb)/.6);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .4s,background .4s}
+.top.on{border-color:var(--line);background:rgb(var(--bg-rgb)/.88)}
+.bar{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mark{height:30px}
+.brand b{font-size:22px;letter-spacing:.09em;font-weight:700}
+.mark{display:block;aspect-ratio:1.581;background:url("img/logo-220.webp") center/contain no-repeat}
+.links{display:none}
+.links a{position:relative;padding:8px 2px;color:var(--mute);transition:color .3s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rec);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.links a:hover,.links a.on{color:var(--text)}
+.links a.on::after{transform:scaleX(1)}
+.call{display:inline-flex;align-items:center;gap:8px;min-width:46px;height:46px;justify-content:center;padding:0 14px;border-radius:999px;border:1px solid var(--bd);font-weight:500;transition:background .3s,color .3s,transform .3s var(--ease)}
+.call svg{font-size:20px}.call span{display:none}
+.call:active{transform:scale(.94)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:1px solid var(--bd);font:600 15px/1 var(--b);transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.btn svg{font-size:19px;flex:none;transition:transform .3s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--text);color:var(--ink);border-color:var(--text)}
+
+h2{font-size:clamp(40px,9vw,80px);margin-bottom:22px}
+.muted{color:var(--mute);max-width:56ch}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--dl,0s)}
+.js .rv.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:30px 0 calc(112px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px}
+.fi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.fi .brand .mark{height:24px}.fi .brand b{font-size:17px;color:var(--text)}
+html.ny{--bg-rgb:6 10 18;--bg:#060a12;--raise:#0e141f;--line:#243044;--gold:#ffd98a}
+.ny .top{background:rgb(6 10 18/.6)}.ny .top.on{background:rgb(6 10 18/.9)}
+.ny .top::after{height:3px;background:repeating-linear-gradient(135deg,var(--rec) 0 7px,#fff 7px 14px)}
+.mn{position:relative;align-self:stretch;display:flex;align-items:center;flex:none}
+.mnb{display:grid;place-content:center;gap:6px;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--bd);background:none;color:var(--text);cursor:pointer;transition:transform .3s var(--ease),background .3s,color .3s}
+.mnb span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease),opacity .2s}
+.mnb:active{transform:scale(.94)}
+.mnb[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.mnb[aria-expanded=true] span:nth-child(2){opacity:0}
+.mnb[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(hover:hover){.mnb:hover{background:var(--text);color:var(--ink)}}
+@media(min-width:900px){.mnb{width:54px;height:54px}}
+.mnp{position:absolute;z-index:6;top:calc(100% + 2px);right:0;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - var(--nav) - env(safe-area-inset-top) - 20px);overflow:auto;overscroll-behavior:contain;padding:10px;border:1px solid var(--line);border-radius:20px;background:var(--raise);color:var(--text);box-shadow:0 20px 60px var(--shadow2);transform-origin:top right;animation:mnin .22s var(--ease)}
+.mnp[hidden]{display:none}
+@media(max-width:899px){.mnp{max-height:calc(100dvh - var(--nav) - env(safe-area-inset-top) - 96px)}}
+@keyframes mnin{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.mnp hr{height:1px;margin:8px 6px;border:0;background:var(--line)}
+.mnp .mnh{margin:6px 14px 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mi{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 14px;border:0;border-radius:14px;background:none;color:var(--text);font:inherit;font-size:16px;text-align:left;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.mi svg{font-size:22px;flex:none;color:var(--mute)}
+.mi:hover,.mi.on{background:var(--hl)}
+.mi.on svg{color:var(--rec)}
+.mi[aria-pressed=true]{background:var(--text);color:var(--ink)}.mi[aria-pressed=true] svg{color:inherit}
+.mi[hidden]{display:none}
+@media(max-width:340px){header.top .mnp #cinb:not([hidden]){display:flex}}
+html.lv .mnp{background:var(--bg)}html.lv .mnb{border-color:var(--line)}
+/* --- лавка --- */
+.lh{padding:calc(var(--nav) + 56px) 0 24px}
+.lh .eyebrow{color:var(--mute)}
+.lh h1{font-size:clamp(44px,11vw,104px);margin:12px 0 18px}
+.goods{display:grid;gap:16px;margin-top:34px}
+.g{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:300px;padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--c1),var(--c2));overflow:hidden;transition:transform .4s var(--ease),border-color .3s}
+.g::before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:radial-gradient(closest-side,rgb(var(--rec-rgb)/.22),transparent);pointer-events:none}
+.g small{color:var(--mute);font-size:14px}.g h3{margin:10px 0}.g p{color:var(--mute);font-size:15px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--rec);border-radius:999px;background:rgb(var(--rec-rgb)/.12);font:700 12px/1 var(--b);letter-spacing:.04em;text-transform:uppercase}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pr{font:600 clamp(34px,8vw,48px)/1 var(--d)}
+.g.soon{opacity:.6;border-style:dashed}
+.det{display:grid;gap:36px;margin-top:28px}
+.box{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--raise)}
+.box h3{font-size:26px;margin-bottom:14px}
+.ls{list-style:none;padding:0;display:grid;gap:12px}
+.ls li{display:flex;gap:12px;align-items:flex-start}.ls svg{flex:none;margin-top:4px;font-size:18px;color:var(--rec)}
+.st{counter-reset:st}.st li{counter-increment:st}.st li::before{content:counter(st);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rec);color:var(--on-rec);font:700 14px/1 var(--b)}
+.buy{display:grid;gap:12px;margin-top:20px}.buy .btn{width:100%}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mute)}
+@media(hover:hover){.g:hover{transform:translateY(-6px);border-color:rgb(var(--rec-rgb)/.6)}.back:hover{color:var(--text)}.btn:hover{border-color:var(--text)}.btn.p:hover{background:var(--rec);border-color:var(--rec);color:var(--on-rec)}}
+@media(min-width:700px){.goods{grid-template-columns:repeat(2,1fr)}.det{grid-template-columns:1.1fr .9fr;align-items:start}}
+@media(min-width:1000px){.goods{grid-template-columns:repeat(3,1fr)}}
+footer{padding-bottom:32px}
+.btn[aria-disabled=true]{opacity:.7;pointer-events:none;cursor:default}
+
+</style>
+<title>Лавка — ALSYNOVFILM</title>
+<meta name="description" content="Лавка ALSYNOVFILM: настройки приложения Blackmagic Cam — 130 ₽.">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4zM10 20v-5h4v5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+<header class="top"><div class="w bar">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><b>ALSYNOVFILM</b></a>
+<div class="mn"><button class="mnb" id="mnb" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnp"><span></span><span></span><span></span></button>
+<div class="mnp" id="mnp" hidden><nav aria-label="Навигация"><p class="mnh">Разделы</p>
+<a class="mi" href="index.html"><svg><use href="#i-home"/></svg>Главная</a>
+<a class="mi on" href="#"><svg><use href="#i-bag"/></svg>Лавка</a>
+<a class="mi" href="index.html#works"><svg><use href="#i-play"/></svg>Наши работы</a>
+<a class="mi" href="index.html#contact"><svg><use href="#i-phone"/></svg>Контакты</a></nav></div></div>
+</div></header>
+<main>
+<section class="lh"><div class="w">
+<p class="eyebrow">ALSYNOVFILM · Уфа</p>
+<h1>Лавка</h1>
+<p class="muted">Полезное для тех, кто снимает кино на телефон. Выберите товар — на следующей странице всё о нём и как купить.</p>
+<div class="goods">
+<article class="g"><div><span class="tag">Хит</span><h3 style="margin-top:14px">Настройки Blackmagic Cam</h3><p>Готовые настройки приложения Blackmagic Cam для киношной картинки на телефоне.</p></div>
+<div class="row"><span class="pr">130 ₽</span><a class="btn p" href="lavka-blackmagic-cam.html">Подробнее <svg><use href="#i-out"/></svg></a></div></article>
+<article class="g"><div><span class="tag">Услуга</span><h3 style="margin-top:14px">Монтаж фильма</h3><p>Смонтируем ваш фильм. Расскажите о задаче — обсудим детали и сроки.</p></div>
+<div class="row"><span class="pr">5 000 ₽</span><a class="btn p" href="lavka-montazh.html">Подробнее <svg><use href="#i-out"/></svg></a></div></article>
+<article class="g soon"><div><span class="tag">Скоро</span><h3 style="margin-top:14px">Сайт на HTML</h3><p>Сделаем для вас сайт на HTML. Пока недоступно, но скоро появится.</p></div>
+<div class="row"><span class="btn" aria-disabled="true">Скоро</span></div></article>
+<article class="g soon"><div><span class="tag">Скоро</span><h3 style="margin-top:14px">Конвертация в DCP</h3><p>Конвертируем фильм до 10 минут в формат DCP для показа в кинотеатре. Пока недоступно, но скоро появится.</p></div>
+<div class="row"><span class="btn" aria-disabled="true">Скоро</span></div></article>
+</div></div></section>
+</main>
+<footer><div class="w fi"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><b>ALSYNOVFILM</b></a><span>Лавка · Уфа</span></div></footer>
+<script>
+(function(){var T={dark:"#050506",light:"#f5f4f0",midnight:"#060d1f",gold:"#0b0805",emerald:"#04100c",cyber:"#0a0614",vintage:"#1a140e",arctic:"#eef5fa",sunset:"#150a12",graphite:"#121316",ny:"#060a12"},t=null;try{t=localStorage.getItem("alsyf-theme")}catch(e){}
+if(!T.hasOwnProperty(t)||(t==="ny"&&Date.now()>Date.parse("2027-01-15T00:00:00+05:00")))t=Date.now()<=Date.parse("2027-01-15T00:00:00+05:00")?"ny":"dark";
+var h=document.documentElement;h.setAttribute("data-theme",t);h.classList.toggle("ny",t==="ny");document.querySelector("meta[name=theme-color]").content=T[t];
+var d=document,b=d.getElementById("mnb"),p=d.getElementById("mnp");
+function o(v){p.hidden=!v;b.setAttribute("aria-expanded",v?"true":"false")}
+b.onclick=function(){o(p.hidden)};d.addEventListener("click",function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))o(0)});
+d.addEventListener("keydown",function(e){if(e.key==="Escape")o(0)});
+var tp=d.querySelector(".top");function s(){tp.classList.toggle("on",scrollY>8)}addEventListener("scroll",s,{passive:true});s()})();
+</script>
+</body></html>
