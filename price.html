@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Платные фильмы ALSYNOVFILM</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#050506;--raise:#0e0e11;--line:#26262c;--text:#f3f3f0;--rec:#ff3d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'Golos Text',system-ui,sans-serif}
+main{width:min(100% - 32px,720px);margin:24px auto 60px}h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1}
+a{color:var(--text)}[hidden]{display:none}
+input,select,button,.btn{font:inherit;display:block;width:100%;margin-top:10px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--raise);color:var(--text);text-align:center}
+input{text-align:left}button{cursor:pointer}.p{background:var(--rec);border-color:var(--rec);color:#050506}
+.row{border-top:1px solid var(--line);margin-top:16px;padding-top:6px;overflow-wrap:anywhere}
+.pl{position:relative;background:#000}.pl iframe{display:block;width:100%;aspect-ratio:16/9;border:0}.pl:fullscreen iframe{height:100%}
+.wm{position:absolute;left:5%;top:8%;pointer-events:none;opacity:.45;font-size:14px;text-shadow:0 0 3px #000;animation:wm 40s steps(4) infinite alternate}
+@keyframes wm{33%{left:45%;top:70%}66%{left:10%;top:55%}100%{left:40%;top:15%}}
+.stats{display:flex;gap:8px;margin-top:12px}.stats>*{flex:1;margin-top:0}.stats div{background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:10px 4px;text-align:center}.stats b{display:block;font-size:24px}.stats span{font-size:13px}</style></head>
+<body><main><a href="index.html">На главную</a><h1>Платные фильмы</h1><div id="acb"></div><div id="flist" aria-live="polite"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+// Supabase
+var URL_='https://orugbfcukbzlosrithae.supabase.co', KEY='sb_publishable_yKXFlNk3ZEd74CsEEQOvOg_V5t8uRg3';
+var $=function(i){return document.getElementById(i)},box=$('acb'),list=$('flist');
+var db=window.supabase&&URL_.indexOf('ВАШ')<0?supabase.createClient(URL_,KEY,{global:{fetch:function(u,o){
+  // обычные объекты вместо Headers: иначе встроенный просмотр выдаёт DataCloneError
+  o=Object.assign({},o);if(o.headers)o.headers=Object.fromEntries(new Headers(o.headers));delete o.signal;return fetch(u,o)}}}):null,user=null,me=null;
+function el(t,text,parent,cls){var e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;(parent||box).appendChild(e);return e}
+function btn(text,fn,parent,cls){var b=el('button',text,parent,cls);b.type='button';b.onclick=async function(){b.disabled=true;try{await fn()}catch(e){alert(e.message)}b.disabled=false};return b}
+function inp(ph,type){var i=el('input');i.placeholder=ph;i.type=type||'text';i.setAttribute('aria-label',ph);return i}
+async function q(p){var r=await p;if(r.error)throw r.error;return r.data}
+function active(p){return p&&p.sub_until&&new Date(p.sub_until)>new Date()}
+
+async function load(){
+  if(!db){list.textContent='Раздел скоро откроется.';return}
+  user=(await db.auth.getSession()).data.session?.user||null;
+  me=user?await q(db.from('profiles').select('*').eq('id',user.id).maybeSingle()):null;
+  var films=await q(db.from('films').select('id,title,film_videos(url)').order('id',{ascending:false}));
+  list.replaceChildren();
+  if(!me||!(active(me)||me.is_admin||me.num==1))return;
+  el('h2','Фильмы',list);
+  if(!films.length)el('p','Фильмы скоро появятся.',list);
+  films.forEach(function(f){
+    var a=el('article','',list),v=[].concat(f.film_videos||[])[0];el('h3',f.title,a);
+    if(v){var w=el('div','',a,'pl'),i=el('iframe','',w);i.src=v.url;i.title=f.title;i.allow='autoplay; encrypted-media';
+      el('span','ID '+me.num+', '+user.email,w,'wm');
+      if(w.requestFullscreen)btn('На весь экран',function(){return w.requestFullscreen()},a)}
+    else el('p','Видео ещё не добавлено.',a);
+  });
+}
+
+async function show(){
+  box.replaceChildren();
+  if(!db){el('p','Вход пока не настроен.');return}
+  if(!user){
+    el('h3','Вход в аккаунт');
+    var m=inp('Email','email'),p=inp('Пароль (от 6 символов)','password');
+    btn('Войти',async function(){await q(db.auth.signInWithPassword({email:m.value,password:p.value}));await load();await show()},box,'p');
+    btn('Зарегистрироваться',async function(){var d=await q(db.auth.signUp({email:m.value,password:p.value}));if(!d.session)alert('Проверьте почту и подтвердите адрес, затем войдите.');await load();await show()});
+    return;
+  }
+  el('h3',user.email);
+  if(!me)throw new Error('Профиль не найден');
+  el('p','Ваш ID: '+me.num);
+  btn('Скопировать ID',async function(){try{await navigator.clipboard.writeText(String(me.num));alert('ID скопирован')}catch(e){alert('Ваш ID: '+me.num)}});
+  if(active(me))el('p','Подписка «Банально» активна до '+new Date(me.sub_until).toLocaleDateString('ru-RU'));
+  else{
+    el('p','Как оформить «Банально» (149 ₽ за 30 дней, качество до HD):');
+    var ol=el('ol');
+    ['Переведите 149 ₽ на номер +7 937 474-77-36.','Скопируйте свой ID кнопкой выше.','Отправьте Бахтияру в MAX свой ID и чек перевода.','Бахтияр проверит оплату и выдаст доступ.'].forEach(function(t){el('li',t,ol)});
+    var a=el('a','Написать Бахтияру в MAX',box,'btn p');a.href='https://max.ru/u/f9LHodD0cOL4NFZ31mXZYmEatei0FeiPkeM-EKmma-rRBvNi6-tjJDXybQc';a.target='_blank';a.rel='noopener noreferrer';
+  }
+  btn('Выйти',async function(){await db.auth.signOut();await load();await show()});
+  if(me.is_admin||me.num==1)await admin();
+}
+
+var tab='users',find='',flt='all';
+function day(d){return new Date(d).toLocaleDateString('ru-RU')}
+async function refresh(){await load();await show()}
+async function admin(){
+  var users=await q(db.from('profiles').select('*').order('num'));
+  var films=await q(db.from('films').select('id,title').order('id',{ascending:false}));
+  el('h2','Админ-панель',box,'row');
+  var st=el('div','',box,'stats');
+  [[users.length,'пользователей'],[users.filter(active).length,'с подпиской'],[films.length,'фильмов']].forEach(function(s){var d=el('div','',st);el('b',String(s[0]),d);el('span',s[1],d)});
+  var nav=el('div','',box,'stats'),panel=el('div'),tabs={};
+  [['users','Пользователи'],['films','Фильмы']].forEach(function(t){tabs[t[0]]=btn(t[1],async function(){tab=t[0];draw()},nav)});
+  function draw(){
+    panel.replaceChildren();
+    for(var k in tabs)tabs[k].className=k==tab?'p':'';
+    if(tab=='films')return drawFilms();
+    var s=el('input','',panel);s.placeholder='Поиск по ID или email';s.value=find;
+    var f=el('select','',panel);
+    [['all','Все'],['on','С подпиской'],['off','Без подписки'],['soon','Заканчивается за 3 дня']].forEach(function(o){el('option',o[1],f).value=o[0]});
+    f.value=flt;
+    var out=el('div','',panel);
+    function render(){
+      find=s.value.trim().toLowerCase();flt=f.value;out.replaceChildren();
+      var found=users.filter(function(x){
+        var on=active(x),left=on?Date.parse(x.sub_until)-Date.now():0;
+        var match=!find||(/^\d+$/.test(find)?String(x.num)==find:String(x.email).toLowerCase().includes(find));
+        return match&&(flt=='all'||(flt=='on'&&on)||(flt=='off'&&!on)||(flt=='soon'&&on&&left<2592e5));
+      });
+      if(!found.length)el('p','Никого не найдено. Проверьте ID или фильтр.',out);
+      found.forEach(card);
+    }
+    function card(x){
+      var r=el('div','',out,'row');
+      el('b','ID '+x.num+(x.num==1?', главный админ':x.is_admin?', админ':''),r);
+      el('p',x.email,r);
+      el('p',active(x)?'Подписка до '+day(x.sub_until)+', осталось дней: '+Math.ceil((Date.parse(x.sub_until)-Date.now())/864e5):'Нет подписки',r);
+      async function set(until){await q(db.from('profiles').update({sub_until:until}).eq('id',x.id).select().single());await refresh()}
+      var line=el('div','',r,'stats');
+      [30,90].forEach(function(n){btn('+'+n+' дней',async function(){
+        if(confirm('Выдать ID '+x.num+' подписку на '+n+' дней?'))await set(new Date(Math.max(Date.now(),Date.parse(x.sub_until)||0)+n*864e5).toISOString())},line)});
+      if(active(x))btn('Отключить подписку',async function(){if(confirm('Отключить подписку у ID '+x.num+'?'))await set(null)},r);
+      if(me.num==1&&x.num!=1)btn(x.is_admin?'Снять админа':'Назначить админом',async function(){
+        if(confirm('Изменить права ID '+x.num+'?')){await q(db.rpc('set_admin',{target:x.id,val:!x.is_admin}));await refresh()}},r);
+    }
+    s.oninput=render;f.onchange=render;render();
+  }
+  function drawFilms(){
+    var t=el('input','',panel);t.placeholder='Название фильма';
+    var u=el('input','',panel);u.placeholder='Ссылка или код вставки из ВК (до 720p)';
+    btn('Добавить фильм',async function(){
+      var url=(u.value.match(/https:\/\/(vk\.com|vk\.ru|vkvideo\.ru)\/video_ext\.php[^"'\s<>]*/)||[])[0];
+      if(!t.value.trim()||!url)throw new Error('Нужны название и ссылка video_ext.php');
+      var n=await q(db.from('films').insert({title:t.value.trim()}).select().single());
+      await q(db.from('film_videos').insert({film_id:n.id,url:url.replace(/&amp;/g,'&')}));await refresh()},panel,'p');
+    films.forEach(function(x){
+      var r=el('div','',panel,'row');el('p',x.title,r);
+      btn('Удалить фильм',async function(){if(confirm('Удалить «'+x.title+'»?')){await q(db.from('films').delete().eq('id',x.id));await refresh()}},r);
+    });
+  }
+  draw();
+}
+
+load().then(show).catch(function(err){box.textContent='Ошибка: '+err.message});
+})();
+</script>
+</body></html>
